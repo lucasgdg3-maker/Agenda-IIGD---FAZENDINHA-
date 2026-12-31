@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#252525">
+  <title>Agenda | IIGD Fazendinha</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand-mark">IIGD</div>
+    <div><strong>IIGD FAZENDINHA</strong><small>CURITIBA · PR</small></div>
+    <button id="adminOpen" class="outline">Administração</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">PROGRAMAÇÃO DA IGREJA</span>
+      <h1>Agenda semanal</h1>
+      <p>Confira nossos cultos e participe com a gente.</p>
+      <div class="week" id="weekLabel"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><span class="eyebrow">TODA SEMANA</span><h2>Cultos regulares</h2></div>
+      </div>
+      <div id="regularList" class="event-grid"></div>
+    </section>
+
+    <section class="section special-section" id="specialSection" hidden>
+      <div class="section-head">
+        <div><span class="eyebrow">PROGRAMAÇÃO EXTRA</span><h2>Próximos cultos especiais</h2></div>
+      </div>
+      <div id="specialList" class="event-grid"></div>
+    </section>
+    <footer>“Alegrei-me quando me disseram: Vamos à casa do Senhor.” <span>Salmos 122:1</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="loginModal" hidden>
+    <section class="modal">
+      <button class="close" data-close="loginModal" aria-label="Fechar">×</button>
+      <span class="eyebrow">ÁREA RESTRITA</span><h2>Painel administrativo</h2>
+      <p class="muted">Entre para gerenciar a programação neste protótipo.</p>
+      <label>Senha de demonstração<input id="adminPassword" type="password" placeholder="Digite a senha"></label>
+      <button id="loginBtn" class="primary full">Entrar</button>
+      <p id="loginError" class="error"></p>
+      <small class="muted">Protótipo: senha inicial <b>iigd2027</b>. Não use esta versão para dados privados nem como autenticação real.</small>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <section class="modal wide">
+      <button class="close" data-close="adminModal" aria-label="Fechar">×</button>
+      <span class="eyebrow">GERENCIAMENTO</span><h2>Editar programação</h2>
+      <div class="admin-tabs">
+        <button class="tab active" data-tab="regular">Cultos regulares</button>
+        <button class="tab" data-tab="special">Cultos especiais</button>
+      </div>
+      <div id="regularPanel">
+        <p class="muted">Edite os nomes e horários. Eles aparecem toda semana na agenda.</p>
+        <div id="regularEditor"></div>
+        <button id="saveRegular" class="primary full">Salvar cultos regulares</button>
+      </div>
+      <div id="specialPanel" hidden>
+        <p class="muted">Adicione um evento especial com data única. Eventos passados deixam de aparecer na página pública.</p>
+        <form id="specialForm" class="form-grid">
+          <label>Nome do culto<input id="spTitle" required placeholder="Ex.: Noite de Avivamento"></label>
+          <label>Data<input id="spDate" type="date" required></label>
+          <label>Horário<input id="spTime" placeholder="Ex.: 19h30"></label>
+          <label>Local<input id="spPlace" placeholder="IIGD Fazendinha"></label>
+          <label class="span2">Convite / descrição<textarea id="spDescription" rows="3" placeholder="Você é nosso convidado!"></textarea></label>
+          <label class="span2">Link do cartaz (opcional)<input id="spImage" type="url" placeholder="https://..."></label>
+          <button class="primary span2" type="submit">Adicionar culto especial</button>
+        </form>
+        <div id="specialEditor"></div>
+      </div>
+      <button id="logoutBtn" class="outline full">Sair do painel</button>
+      <p class="muted tiny">As alterações deste protótipo ficam salvas somente neste navegador e neste aparelho.</p>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
